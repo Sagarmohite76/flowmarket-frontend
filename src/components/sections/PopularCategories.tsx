@@ -1,5 +1,6 @@
 import { Bot, MessageSquare, SquareUser, Megaphone } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { popularCategories } from '../../constants';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,50 +26,23 @@ const itemVariants = {
   },
 };
 
-interface CategoryItem {
-  id: string;
-  name: string;
-  count: string;
-  icon: React.ReactNode;
-  iconBg: string;
-  hoverBorder: string;
-}
+const getIcon = (iconName: string) => {
+  switch (iconName) {
+    case 'bot':
+      return <Bot className="w-5 h-5" />;
+    case 'message':
+      return <MessageSquare className="w-5 h-5" />;
+    case 'crm':
+      return <SquareUser className="w-5 h-5" />;
+    case 'marketing':
+      return <Megaphone className="w-5 h-5" />;
+    default:
+      return null;
+  }
+};
 
 export default function PopularCategories() {
-  const categories: CategoryItem[] = [
-    {
-      id: 'ai-agents',
-      name: 'AI Agents',
-      count: '842 Workflows',
-      icon: <Bot className="w-5 h-5" />,
-      iconBg: 'bg-blue-950/40 border-blue-900/30 text-blue-400',
-      hoverBorder: 'hover:border-blue-500/30'
-    },
-    {
-      id: 'whatsapp',
-      name: 'WhatsApp',
-      count: '521 Workflows',
-      icon: <MessageSquare className="w-5 h-5" />,
-      iconBg: 'bg-emerald-950/40 border-emerald-900/30 text-emerald-400',
-      hoverBorder: 'hover:border-emerald-500/30'
-    },
-    {
-      id: 'crm',
-      name: 'CRM',
-      count: '1,284 Workflows',
-      icon: <SquareUser className="w-5 h-5" />,
-      iconBg: 'bg-cyan-950/40 border-cyan-900/30 text-cyan-400',
-      hoverBorder: 'hover:border-cyan-500/30'
-    },
-    {
-      id: 'marketing',
-      name: 'Marketing',
-      count: '932 Workflows',
-      icon: <Megaphone className="w-5 h-5" />,
-      iconBg: 'bg-rose-950/40 border-rose-900/30 text-rose-400',
-      hoverBorder: 'hover:border-rose-500/30'
-    }
-  ];
+  const categories = popularCategories;
 
   return (
     <section id="categories" className="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
@@ -109,7 +83,7 @@ export default function PopularCategories() {
           >
             {/* Circular Icon Container */}
             <div className={`w-12 h-12 rounded-full flex items-center justify-center border ${cat.iconBg} mb-3 group-hover:scale-105 transition-transform duration-300 shadow-inner`}>
-              {cat.icon}
+              {getIcon(cat.iconName)}
             </div>
 
             {/* Name */}

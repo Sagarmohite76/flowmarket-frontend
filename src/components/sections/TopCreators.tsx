@@ -1,16 +1,5 @@
 import { motion } from 'framer-motion';
-
-interface CreatorItem {
-  id: string;
-  name: string;
-  role: string;
-  avatar: string;
-  workflows: string;
-  followers: string;
-  roleColorClass: string;
-  avatarBorderClass: string;
-  avatarRingClass: string;
-}
+import { topCreators } from '../../constants';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -37,52 +26,7 @@ const itemVariants = {
 };
 
 export default function TopCreators() {
-  const creators: CreatorItem[] = [
-    {
-      id: 'sarah-jenkins',
-      name: 'Sarah Jenkins',
-      role: 'Automation Engineer',
-      avatar: '/sarah.png',
-      workflows: '42',
-      followers: '12k',
-      roleColorClass: 'text-blue-400',
-      avatarBorderClass: 'border-blue-400',
-      avatarRingClass: 'ring-blue-500/25'
-    },
-    {
-      id: 'alex-chen',
-      name: 'Alex Chen',
-      role: 'Data Engineer',
-      avatar: '/alex.png',
-      workflows: '28',
-      followers: '8.4k',
-      roleColorClass: 'text-emerald-450',
-      avatarBorderClass: 'border-emerald-450',
-      avatarRingClass: 'ring-emerald-500/25'
-    },
-    {
-      id: 'marcus-doe',
-      name: 'Marcus Doe',
-      role: 'Marketing Ops',
-      avatar: '/marcus.png',
-      workflows: '35',
-      followers: '9.2k',
-      roleColorClass: 'text-amber-500',
-      avatarBorderClass: 'border-amber-500',
-      avatarRingClass: 'ring-amber-500/25'
-    },
-    {
-      id: 'elena-rostova',
-      name: 'Elena Rostova',
-      role: 'AI Specialist',
-      avatar: '/elena.png',
-      workflows: '56',
-      followers: '15.1k',
-      roleColorClass: 'text-violet-400',
-      avatarBorderClass: 'border-violet-400',
-      avatarRingClass: 'ring-violet-500/25'
-    }
-  ];
+  const creators = topCreators;
 
   return (
     <section id="creators" className="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-900/60">

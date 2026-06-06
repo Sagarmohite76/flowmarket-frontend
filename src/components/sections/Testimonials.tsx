@@ -1,56 +1,6 @@
 import { Star } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const testimonials = [
-  {
-    name: 'Sarah Jenkins',
-    role: 'DevOps Lead',
-    company: 'Vercel',
-    avatar: '/sarah.png',
-    rating: 5,
-    review: "FlowMarket's Kubernetes Autoscaler workflow saved our team weeks of development. The Prometheus metric configuration worked out of the box."
-  },
-  {
-    name: 'Alex Chen',
-    role: 'Data Engineer',
-    company: 'Supabase',
-    avatar: '/alex.png',
-    rating: 5,
-    review: "I love the Supabase S3 Backup template. It's clean, error-resistant, and supports custom notifications cleanly. Absolute lifesaver."
-  },
-  {
-    name: 'Elena Rostova',
-    role: 'AI Specialist',
-    company: 'Cohere',
-    avatar: '/elena.png',
-    rating: 5,
-    review: "Publishing our LLM chaining workflows on FlowMarket has driven thousands of users to our integration library. The creator dashboard is top-notch."
-  },
-  {
-    name: 'Marcus Doe',
-    role: 'Growth Lead',
-    company: 'HubSpot',
-    avatar: '/marcus.png',
-    rating: 5,
-    review: "The WhatsApp CRM sync template makes capturing leads trivial. I set it up in 10 minutes and it has already synced 10k+ conversations."
-  },
-  {
-    name: 'David K.',
-    role: 'Backend Developer',
-    company: 'Stripe',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80',
-    rating: 5,
-    review: "The fail-safe payment recovery pipeline has completely eliminated our database synchronization issues. Highly recommend the premium templates."
-  },
-  {
-    name: 'Jessica Liu',
-    role: 'Ops Manager',
-    company: 'Shopify',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80',
-    rating: 5,
-    review: "FlowMarket is our go-to resource for e-commerce automation. The community reviews and security screening give us absolute peace of mind."
-  }
-];
+import { testimonials } from '../../constants';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -77,6 +27,8 @@ const itemVariants = {
 };
 
 export default function Testimonials() {
+  const testimonialList = testimonials;
+
   return (
     <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-900/60">
       <motion.div
@@ -101,7 +53,7 @@ export default function Testimonials() {
         viewport={{ once: true, margin: '-100px' }}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
-        {testimonials.map((test, index) => (
+        {testimonialList.map((test, index) => (
           <motion.div
             key={index}
             variants={itemVariants}
@@ -112,6 +64,7 @@ export default function Testimonials() {
             {/* Hover Glow Background */}
             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-indigo-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
+            {/* Review Section */}
             <div>
               {/* Rating Row */}
               <div className="flex items-center gap-0.5 mb-4">

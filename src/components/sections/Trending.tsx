@@ -1,5 +1,6 @@
 import { Download, TrendingUp, Mail, Share2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { trendingList } from '../../constants';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,46 +26,19 @@ const itemVariants = {
   },
 };
 
-interface TrendingItem {
-  id: string;
-  index: string;
-  title: string;
-  category: string;
-  downloads: string;
-  growth: string;
-  authorName: string;
-  authorAvatar: string;
-  icon: React.ReactNode;
-  iconBg: string;
-}
+const getIcon = (iconName: string) => {
+  switch (iconName) {
+    case 'share':
+      return <Share2 className="text-blue-400 w-5 h-5 rotate-90" />;
+    case 'mail':
+      return <Mail className="text-purple-400 w-5 h-5" />;
+    default:
+      return null;
+  }
+};
 
 export default function Trending() {
-  const trendingList: TrendingItem[] = [
-    {
-      id: 'stripe-recovery',
-      index: '01',
-      title: 'Stripe Failed Payment Recovery',
-      category: 'Finance',
-      downloads: '2.4k',
-      growth: '+34%',
-      authorName: 'FinOpsPro',
-      authorAvatar: '/avatar.png',
-      icon: <Share2 className="text-blue-400 w-5 h-5 rotate-90" />,
-      iconBg: 'bg-blue-950/40 border-blue-900/30',
-    },
-    {
-      id: 'cold-email',
-      index: '02',
-      title: 'Cold Email Outreach Sequence',
-      category: 'Sales',
-      downloads: '1.8k',
-      growth: '+28%',
-      authorName: 'SalesHack',
-      authorAvatar: '/avatar.png',
-      icon: <Mail className="text-purple-400 w-5 h-5" />,
-      iconBg: 'bg-purple-950/40 border-purple-900/30',
-    },
-  ];
+
 
   return (
     <section className="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
@@ -109,7 +83,7 @@ export default function Trending() {
 
               {/* Icon Box */}
               <div className={`w-11 h-11 rounded-xl flex items-center justify-center border ${item.iconBg} shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-inner`}>
-                {item.icon}
+                {getIcon(item.iconName)}
               </div>
 
               {/* Title & Tags */}

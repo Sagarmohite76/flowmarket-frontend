@@ -1,48 +1,6 @@
 import { CheckCircle, GitBranch, ShieldCheck, Star, UserCheck, BarChart3, DownloadCloud, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const features = [
-  {
-    title: 'Verified Workflows',
-    desc: 'Every single workflow is tested and verified by our automation experts to ensure it runs correctly.',
-    icon: <CheckCircle className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Version History',
-    desc: 'Roll back or view historical changes. Track upgrades to nodes and node configurations visually.',
-    icon: <GitBranch className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Security Reviews',
-    desc: 'Continuous scanning for exposed API keys, environment variables, or potential security vulnerabilities.',
-    icon: <ShieldCheck className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Community Ratings',
-    desc: 'Read authentic feedback from hundreds of engineers who have deployed and tweaked the template.',
-    icon: <Star className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Trusted Creators',
-    desc: 'Workflows built by top automation engineers, official SaaS teams, and verified tech experts.',
-    icon: <UserCheck className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Analytics Dashboard',
-    desc: 'Monitor execution rates, download growth, ratings, and revenue splits directly from your dashboard.',
-    icon: <BarChart3 className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Instant Downloads',
-    desc: 'One-click copy-paste JSON payload or raw import file. Up and running in less than 30 seconds.',
-    icon: <DownloadCloud className="w-5 h-5 text-indigo-400" />
-  },
-  {
-    title: 'Premium Templates',
-    desc: 'Gain access to proprietary complex integrations and automation frameworks built for enterprise tasks.',
-    icon: <Sparkles className="w-5 h-5 text-indigo-400" />
-  }
-];
+import { whyChooseFeatures } from '../../constants';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -68,7 +26,32 @@ const itemVariants = {
   },
 };
 
+const getIcon = (iconName: string) => {
+  switch (iconName) {
+    case 'check':
+      return <CheckCircle className="w-5 h-5 text-indigo-400" />;
+    case 'branch':
+      return <GitBranch className="w-5 h-5 text-indigo-400" />;
+    case 'shield':
+      return <ShieldCheck className="w-5 h-5 text-indigo-400" />;
+    case 'star':
+      return <Star className="w-5 h-5 text-indigo-400" />;
+    case 'user':
+      return <UserCheck className="w-5 h-5 text-indigo-400" />;
+    case 'chart':
+      return <BarChart3 className="w-5 h-5 text-indigo-400" />;
+    case 'download':
+      return <DownloadCloud className="w-5 h-5 text-indigo-400" />;
+    case 'sparkles':
+      return <Sparkles className="w-5 h-5 text-indigo-400" />;
+    default:
+      return null;
+  }
+};
+
 export default function WhyChoose() {
+  const features = whyChooseFeatures;
+
   return (
     <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-900/60">
       <motion.div
@@ -106,7 +89,7 @@ export default function WhyChoose() {
 
             {/* Icon Box */}
             <div className="w-10 h-10 rounded-lg bg-indigo-500/5 border border-indigo-500/10 flex items-center justify-center mb-4 text-indigo-400 group-hover:bg-indigo-500/15 group-hover:border-indigo-500/30 transition-all duration-300">
-              {feat.icon}
+              {getIcon(feat.iconName)}
             </div>
 
             {/* Title */}
@@ -115,7 +98,7 @@ export default function WhyChoose() {
             </h3>
 
             {/* Description */}
-            <p className="text-xs text-slate-450 leading-relaxed mt-2.5">
+            <p className="text-xs text-slate-455 leading-relaxed mt-2.5">
               {feat.desc}
             </p>
           </motion.div>
