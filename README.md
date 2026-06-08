@@ -17,10 +17,17 @@ frontend/
 │   ├── marcus.png
 │   └── elena.png
 ├── src/
-│   ├── assets/              # Dynamic asset files (logos, graphics)
+│   ├── assets/              # Dynamic asset files (logos, login background)
+│   │   └── loginbackground.jpg # Custom wave authentication background
 │   ├── components/          # Reusable UI component modules
+│   │   ├── index.ts         # Master barrel export for all subfolders
+│   │   ├── auth/            # Sign In and Sign Up components
+│   │   │   ├── index.ts     # Barrel export for auth components
+│   │   │   ├── Login.tsx    # Premium login card with social SSO buttons
+│   │   │   └── Register.tsx # Registration layout with validation checklist
 │   │   ├── common/          # Shared atomic components (e.g., cards, tags, buttons)
 │   │   │   ├── index.ts     # Barrel export for common components
+│   │   │   ├── Logo.tsx     # Animated SVG logo mark
 │   │   │   └── WorkflowCard.tsx # n8n-style cursor spotlight card
 │   │   ├── layout/          # Structural shell components
 │   │   │   ├── index.ts     # Barrel export for layouts
@@ -53,6 +60,7 @@ frontend/
 │   │   └── index.ts
 │   ├── App.tsx              # Application layout root
 │   └── main.tsx             # Application entry point
+├── .env.example             # Local environmental configuration variables template
 ├── eslint.config.js         # ESLint configuration
 ├── package.json             # Project metadata, scripts, and dependencies
 ├── tsconfig.json            # Base TypeScript configuration
@@ -62,9 +70,14 @@ frontend/
 ```
 
 ### Path Aliases
-To maintain clean imports, path aliasing is configured. You can use the `@/` prefix to resolve imports relative to the `src` folder:
+To maintain clean imports, path aliasing is configured. You can use the `@/` prefix to resolve imports relative to the `src` folder or import directly from the components barrel:
 ```tsx
+// Deep directory imports via folder barrel files
 import { Header, Footer } from '@/components/layout';
+import { Login, Register } from '@/components/auth';
+
+// Or unified component imports via the master barrel
+import { Header, Footer, Login, Register, Hero } from '@/components';
 import type { WorkflowCardProps } from '@/types';
 ```
 
@@ -79,12 +92,13 @@ All application state descriptions, testimonials, metrics, and workflows are dec
 Rather than reloading dependencies, the statistics block in `CommunityImpact.tsx` leverages a custom React hook `useCountUp` to smoothly animate count values upon layout entrance using `framer-motion`'s `useInView` triggers.
 
 ### 3. Cursor-Following Spotlight Effects
-The cards in `WorkflowCard.tsx` employ a custom React pointer hook that tracks mouse position coordinates (`x`, `y`) in real-time. This controls:
-- A soft glowing spotlight background.
-- A crisp 1px masked glowing radial border effect using `-webkit-mask-composite: xor`.
+The cards in `WorkflowCard.tsx` employ a custom React pointer hook that tracks mouse position coordinates (`x`, `y`) in real-time. This controls a soft glowing spotlight background and a crisp 1px masked glowing radial border effect.
 
 ### 4. Dotted SVG Connected Grids
 Features interactive connector lines and keyframe dash offsets (`.animate-dash`) that simulate execution flows running dynamically toward core nodes.
+
+### 5. Premium Glassmorphic Authentication Flows
+The Sign In and Sign Up views feature compact, highly rounded structures (`rounded-3xl` cards, `rounded-2xl` inputs/buttons), interactive floating geometric glass shapes, password toggles, caps-lock warning triggers, and custom fading background gradient masks.
 
 ---
 
