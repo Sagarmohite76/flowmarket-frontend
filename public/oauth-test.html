@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowMarket OAuth Tester</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+            margin-top: 25px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-danger {
+            background-color: var(--error);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        /* User Badge */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .user-details h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .user-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: #c7d2fe;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Console Output */
+        .console-container {
+            margin-top: 25px;
+        }
+
+        .console {
+            background-color: #030712;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            max-height: 250px;
+            overflow-y: auto;
+            color: #38bdf8;
+            white-space: pre-wrap;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error);
+            margin-top: 5px;
+        }
+
+        .status-indicator.success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .google-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>FlowMarket OAuth Tester</h1>
+        <p class="subtitle">Quickly verify your Google Sign-In & JWT Session flow</p>
+    </header>
+
+    <!-- Google Sign-In Button -->
+    <div class="section" style="text-align: center;">
+        <div class="section-title" style="justify-content: center;">🔑 Authenticate with Google</div>
+        <div class="google-btn-wrapper">
+            <!-- Google Identity Services Button -->
+            <div id="g_id_onload"
+                 data-client_id="936527153550-aquilkkpiiv2gnct9dq798mcflc5r4im.apps.googleusercontent.com"
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-callback="handleCredentialResponse"
+                 data-auto_prompt="false">
+            </div>
+
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="rectangular"
+                 data-theme="filled_dark"
+                 data-text="signin_with"
+                 data-size="large"
+                 data-logo_alignment="left">
+            </div>
+        </div>
+        <div id="auth-status" class="status-indicator">Status: Disconnected</div>
+    </div>
+
+    <!-- Active User View -->
+    <div id="profile-card" class="user-profile">
+        <img id="avatar-img" src="" alt="Avatar" class="user-avatar" onerror="this.src='https://www.gravatar.com/avatar/?d=mp'">
+        <div class="user-details">
+            <h3 id="profile-name">John Doe</h3>
+            <p id="profile-email">john.doe@example.com</p>
+            <span id="profile-role" class="user-role">USER</span>
+        </div>
+    </div>
+
+    <!-- Session Control -->
+    <div class="section">
+        <div class="section-title">⚡ Session Commands</div>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="fetchProfile()">Get Profile (/me)</button>
+            <button class="btn-secondary" onclick="rotateTokens()">Rotate Token (/refresh)</button>
+            <button class="btn-danger" onclick="logout()">Logout (/logout)</button>
+            <button class="btn-secondary" onclick="clearLogs()">Clear Console</button>
+        </div>
+    </div>
+
+    <!-- Logs Console -->
+    <div class="console-container">
+        <div class="section-title">🖥️ Response Logs</div>
+        <div id="log-console" class="console">Logs will appear here...</div>
+    </div>
+</div>
+
+<script>
+    const BACKEND_URL = "http://localhost:3000/api/v1";
+    let accessToken = localStorage.getItem("access_token") || null;
+    let refreshToken = localStorage.getItem("refresh_token") || null;
+
+    const consoleDiv = document.getElementById("log-console");
+    const authStatus = document.getElementById("auth-status");
+    const profileCard = document.getElementById("profile-card");
+
+    function log(message, isError = false) {
+        const timestamp = new Date().toLocaleTimeString();
+        const color = isError ? "#f87171" : "#38bdf8";
+        
+        let formattedMessage = message;
+        if (typeof message === 'object') {
+            formattedMessage = JSON.stringify(message, null, 2);
+        }
+
+        consoleDiv.innerHTML += `\n<span style="color: ${color}">[${timestamp}]</span> ${formattedMessage}`;
+        consoleDiv.scrollTop = consoleDiv.scrollHeight;
+    }
+
+    function clearLogs() {
+        consoleDiv.innerHTML = "Logs cleared.";
+    }
+
+    function updateUI(isAuthenticated, user = null) {
+        if (isAuthenticated) {
+            authStatus.textContent = "Status: Authenticated";
+            authStatus.className = "status-indicator success";
+            if (user) {
+                profileCard.style.display = "flex";
+                document.getElementById("profile-name").textContent = user.name;
+                document.getElementById("profile-email").textContent = user.email;
+                document.getElementById("avatar-img").src = user.avatar || "";
+                document.getElementById("profile-role").textContent = user.role || "USER";
+            }
+        } else {
+            authStatus.textContent = "Status: Disconnected";
+            authStatus.className = "status-indicator";
+            profileCard.style.display = "none";
+            localStorage.removeItem("access_token");
+            localStorage.removeItem("refresh_token");
+            accessToken = null;
+            refreshToken = null;
+        }
+    }
+
+    // Callback when Google button is authenticated successfully
+    async function handleCredentialResponse(response) {
+        log("Google Sign-In Successful on client.");
+        log(`Credential ID Token: ${response.credential.substring(0, 30)}...`);
+
+        try {
+            log("Sending token to backend...");
+            const res = await fetch(`${BACKEND_URL}/auth/google`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ token: response.credential })
+            });
+
+            const data = await res.json();
+            log(data);
+
+            if (res.ok && data.success) {
+                accessToken = data.data.accessToken;
+                refreshToken = data.data.refreshToken;
+                localStorage.setItem("access_token", accessToken);
+                localStorage.setItem("refresh_token", refreshToken);
+                
+                log("Successfully logged in on backend!");
+                updateUI(true, data.data.user);
+            } else {
+                log(`Backend error: ${data.message || "Failed to log in"}`, true);
+                updateUI(false);
+            }
+        } catch (err) {
+            log(`Network Error: ${err.message}`, true);
+            updateUI(false);
+        }
+    }
+
+    // Call /me protected route
+    async function fetchProfile() {
+        if (!accessToken) {
+            log("No access token available. Please sign in first.", true);
+            return;
+        }
+
+        try {
+            log("Fetching protected profile data...");
+            const res = await fetch(`${BACKEND_URL}/auth/me`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+            });
+
+            const data = await res.json();
+            log(data);
+
+            if (res.ok && data.success) {
+                updateUI(true, data.data);
+            } else {
+                log(`Failed to fetch profile: ${data.message}`, true);
+            }
+        } catch (err) {
+            log(`Network Error: ${err.message}`, true);
+        }
+    }
+
+    // Call /refresh route
+    async function rotateTokens() {
+        if (!refreshToken) {
+            log("No refresh token available. Please sign in first.", true);
+            return;
+        }
+
+        try {
+            log("Rotating tokens using refresh token...");
+            const res = await fetch(`${BACKEND_URL}/auth/refresh`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ refreshToken })
+            });
+
+            const data = await res.json();
+            log(data);
+
+            if (res.ok && data.success) {
+                accessToken = data.data.accessToken;
+                refreshToken = data.data.refreshToken;
+                localStorage.setItem("access_token", accessToken);
+                localStorage.setItem("refresh_token", refreshToken);
+                log("Tokens rotated successfully!");
+                authStatus.textContent = "Status: Authenticated (Rotated)";
+            } else {
+                log(`Token rotation failed: ${data.message}`, true);
+                updateUI(false);
+            }
+        } catch (err) {
+            log(`Network Error: ${err.message}`, true);
+        }
+    }
+
+    // Call /logout route
+    async function logout() {
+        if (!refreshToken) {
+            log("Already logged out on client.");
+            updateUI(false);
+            return;
+        }
+
+        try {
+            log("Logging out from backend...");
+            const res = await fetch(`${BACKEND_URL}/auth/logout`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ refreshToken })
+            });
+
+            const data = await res.json();
+            log(data);
+
+            log("Logged out successfully from backend!");
+            updateUI(false);
+        } catch (err) {
+            log(`Network Error: ${err.message}`, true);
+            updateUI(false);
+        }
+    }
+
+    // Initial load check
+    if (accessToken) {
+        log("Found existing access token in storage.");
+        updateUI(true);
+        fetchProfile();
+    }
+</script>
+
+</body>
+</html>
