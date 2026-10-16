@@ -22,6 +22,8 @@ export default function WorkflowCard({
 }: WorkflowCardProps) {
   const [favorite, setFavorite] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
+  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
 
   if (isPlaceholder) {
     return (
@@ -62,9 +64,6 @@ export default function WorkflowCard({
   }
 
   const isPaid = isPremium !== undefined ? isPremium : (price.toLowerCase() !== 'free');
-
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
